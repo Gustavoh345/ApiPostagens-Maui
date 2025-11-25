@@ -20,12 +20,12 @@ namespace ApiPostagens
 
             string URI = "https://jsonplaceholder.typicode.com/posts";
 
-            HttpResponseMessage responseMessage = await HttpClient.GetAsync(URI);
+            HttpResponseMessage responseMessage = await client.GetAsync(URI);
             
 
-            if (HttpResponseMessage.IsSuccessStatusCode)
+            if (responseMessage.IsSuccessStatusCode)
             {
-                string postagem = await HttpResponseMessage.Content.ReadAsStringAsync();
+                string postagem = await responseMessage.Content.ReadAsStringAsync();
 
                 List<Postagem> usuarios = new List<Postagem>();
                 usuarios = JsonConvert.DeserializeObject<List<Postagem>>(postagem);
